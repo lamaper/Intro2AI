@@ -62,6 +62,7 @@ class LSTMTextGenerator(nn.Module):
         self.embedding = nn.Embedding(vocab_size, embed_size)
         self.lstm = nn.LSTM(input_size=embed_size, hidden_size=hidden_size, batch_first=True)
         self.fc = nn.Linear(hidden_size, vocab_size)
+        self.drop_p = 0.15
 
     def forward(self, x):
         # TODO S2: 字符级 LSTM 前向
@@ -73,6 +74,7 @@ class LSTMTextGenerator(nn.Module):
         #   边界: 只用到 lstm 的 output，不需要保存 hidden
         x = self.embedding(x)
         output, _ = self.lstm(x)
+        output = nn.functional.dropout(output, p=self.drop_p, training=self.training)
         return self.fc(output)
 
 BASE_DIR = Path(__file__).resolve().parent
