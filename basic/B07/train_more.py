@@ -23,7 +23,7 @@ train = dataset.load_benchmark(N_SAMPLES, SEED)
 loader = build_loader(train['images'], BS, SEED)
 
 G = Generator(); D = Discriminator()
-prev = HERE / 'results_prev'
+prev = HERE / os.environ.get('RESUME_DIR', 'results_prev')
 if os.environ.get('RESUME', '1') == '1' and (prev / 'generator.pth').exists():
     G.load_state_dict(torch.load(prev / 'generator.pth', map_location='cpu'))
     D.load_state_dict(torch.load(prev / 'discriminator.pth', map_location='cpu'))
